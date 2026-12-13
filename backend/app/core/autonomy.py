@@ -15,8 +15,8 @@ MAX_SAFE_CHANGED_LINES = 12
 
 def build_unified_diff(original: str, patched: str, filename: str = "source") -> str:
     diff_lines = difflib.unified_diff(
-        original.splitlines(keepends=True),
-        patched.splitlines(keepends=True),
+        original.replace("\r\n", "\n").replace("\r", "\n").splitlines(keepends=True),
+        patched.replace("\r\n", "\n").replace("\r", "\n").splitlines(keepends=True),
         fromfile=f"a/{filename}",
         tofile=f"b/{filename}",
     )
