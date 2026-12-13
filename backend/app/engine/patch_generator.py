@@ -24,9 +24,6 @@ def _build_client() -> genai.Client:
     key = settings.gemini_api_key.strip()
     if not key or key == "PASTE_YOUR_NEW_API_KEY_HERE":
         raise ValueError("GEMINI_API_KEY is not configured in backend/.env")
-
-    if key.startswith("AQ."):
-        return genai.Client(vertexai=True, api_key=key)
     return genai.Client(api_key=key)
 
 
