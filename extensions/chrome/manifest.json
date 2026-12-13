@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "CodeCure — AI Code Healer",
+  "version": "1.0.0",
+  "description": "Diagnoses, heals, and verifies code directly on online compilers and web IDEs.",
+  "permissions": ["activeTab", "storage", "scripting"],
+  "host_permissions": [
+    "http://localhost:8000/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "CodeCure: Diagnose & Heal"
+  }
+}

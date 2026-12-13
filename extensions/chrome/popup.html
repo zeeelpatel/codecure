@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CodeCure</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <div>
+      <h1>CodeCure</h1>
+      <span class="subtitle">Diagnoses. Heals. Verifies.</span>
+    </div>
+    <select id="language">
+      <option value="python">Python</option>
+      <option value="javascript">JavaScript</option>
+      <option value="cpp">C++</option>
+      <option value="java">Java</option>
+      <option value="typescript">TypeScript</option>
+      <option value="c">C</option>
+    </select>
+  </header>
+
+  <main class="container">
+    <div class="row">
+      <button id="grabBtn" class="btn btn-secondary">Grab Code from Page</button>
+      <button id="healBtn" class="btn btn-primary">Diagnose &amp; Heal</button>
+    </div>
+
+    <label class="label" for="codeInput">Source Code</label>
+    <textarea id="codeInput" rows="7" placeholder="Click 'Grab Code from Page' or paste buggy code here..."></textarea>
+
+    <label class="label" for="errorInput">Compiler / Console Error (Optional)</label>
+    <input id="errorInput" type="text" placeholder="Leave blank to auto-detect in sandbox" />
+
+    <div id="status" class="status hidden"></div>
+
+    <section id="resultBox" class="result hidden">
+      <div class="badges">
+        <span id="riskBadge" class="badge"></span>
+        <span id="verifyBadge" class="badge"></span>
+      </div>
+
+      <h3>Root Cause</h3>
+      <p id="rootCause"></p>
+
+      <h3>Patched Code</h3>
+      <pre id="patchedCode"></pre>
+
+      <div class="row">
+        <button id="copyBtn" class="btn btn-secondary">Copy Patched Code</button>
+      </div>
+    </section>
+
+    <details class="settings">
+      <summary>API Settings</summary>
+      <input id="apiUrl" type="text" value="http://localhost:8000" />
+    </details>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

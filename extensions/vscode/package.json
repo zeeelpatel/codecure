@@ -1,0 +1,59 @@
+{
+  "name": "codecure-vscode",
+  "displayName": "CodeCure",
+  "description": "Diagnoses. Heals. Verifies. Hybrid-autonomous AI code healer for VS Code.",
+  "version": "1.0.0",
+  "publisher": "codecure",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Programming Languages",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "codecure.healFile",
+        "title": "CodeCure: Diagnose & Heal Active File"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "codecure.healFile",
+        "key": "ctrl+alt+h",
+        "mac": "cmd+alt+h",
+        "when": "editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "CodeCure",
+      "properties": {
+        "codecure.apiBaseUrl": {
+          "type": "string",
+          "default": "http://localhost:8000",
+          "description": "Base URL of the CodeCure FastAPI backend."
+        },
+        "codecure.autoApplySafe": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically apply SAFE verified patches without diff confirmation."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.4.0"
+  }
+}
