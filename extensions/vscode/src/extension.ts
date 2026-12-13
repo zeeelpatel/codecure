@@ -104,7 +104,7 @@ export function activate(context: vscode.ExtensionContext) {
       .join("\n");
 
     const config = vscode.workspace.getConfiguration("codecure");
-    const apiBaseUrl = (config.get<string>("apiBaseUrl") || "http://localhost:8000").replace(/\/$/, "");
+    const apiBaseUrl = (config.get<string>("apiBaseUrl") || "https://codecure-api-5uri.onrender.com").replace(/\/$/, "");
     const autoApplySafe = config.get<boolean>("autoApplySafe") ?? true;
 
     await vscode.window.withProgress(

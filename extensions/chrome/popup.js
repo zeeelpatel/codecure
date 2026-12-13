@@ -103,7 +103,7 @@ healBtn.addEventListener("click", () => {
   chrome.runtime.sendMessage(
     {
       type: "CODECURE_HEAL",
-      apiBaseUrl: apiUrlEl.value.trim() || "http://localhost:8000",
+      apiBaseUrl: apiUrlEl.value.trim() || "https://codecure-api-5uri.onrender.com",
       payload: {
         language: langEl.value,
         code,

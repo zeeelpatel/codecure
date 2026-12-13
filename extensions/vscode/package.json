@@ -36,7 +36,7 @@
       "properties": {
         "codecure.apiBaseUrl": {
           "type": "string",
-          "default": "http://localhost:8000",
+          "default": "https://codecure-api-5uri.onrender.com",
           "description": "Base URL of the CodeCure FastAPI backend."
         },
         "codecure.autoApplySafe": {
