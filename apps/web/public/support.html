@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeCure Support — Diagnoses. Heals. Verifies.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0D1117;
+      --surface: #161B22;
+      --border: #30363D;
+      --blue: #2F81F7;
+      --blue-soft: #58A6FF;
+      --green: #3FB950;
+      --text: #F0F6FC;
+      --muted: #8B949E;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+    }
+    .container { max-width: 920px; margin: 0 auto; padding: 32px 20px 64px; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 36px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
+    .brand-name { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; }
+    .brand-name span { color: var(--blue-soft); }
+    .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--surface);
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .btn:hover { border-color: var(--blue-soft); }
+    .btn-primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .btn-primary:hover { background: #1f6feb; }
+
+    .hero { margin-bottom: 36px; }
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(28px, 4vw, 38px);
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+    .hero p { color: var(--muted); max-width: 660px; font-size: 15px; }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #d29922; }
+    .dot.ok { background: var(--green); box-shadow: 0 0 8px rgba(63, 185, 80, 0.6); }
+
+    h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      margin: 32px 0 14px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 16px; margin-bottom: 6px; }
+    .card p { font-size: 13.5px; color: var(--muted); margin-bottom: 12px; }
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      background: #0D1117;
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: var(--blue-soft);
+    }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14.5px;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    summary::after { content: "+"; color: var(--blue-soft); font-family: 'JetBrains Mono', monospace; font-size: 16px; }
+    details[open] summary::after { content: "−"; }
+    details p { margin-top: 10px; font-size: 13.5px; color: var(--muted); }
+
+    .contact-box {
+      margin-top: 32px;
+      background: linear-gradient(135deg, rgba(47, 129, 247, 0.12), rgba(63, 185, 80, 0.08));
+      border: 1px solid rgba(47, 129, 247, 0.35);
+      border-radius: 12px;
+      padding: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .contact-box p { color: var(--muted); font-size: 14px; margin-top: 4px; }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    footer a { color: var(--blue-soft); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="https://codecure-nine.vercel.app">
+        <svg width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M32 6L52 14V30C52 44 43 53 32 58C21 53 12 44 12 30V14L32 6Z" stroke="#2F81F7" stroke-width="4.5" stroke-linejoin="round"/>
+          <path d="M22 25L15 32L22 39" stroke="#2F81F7" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M42 25L49 32L42 39" stroke="#2F81F7" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M32 23V41M23 32H41" stroke="#3FB950" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">Code<span>Cure</span></span>
+      </a>
+      <div class="nav-links">
+        <a class="btn" href="https://codecure-nine.vercel.app" target="_blank" rel="noopener">Web Playground</a>
+        <a class="btn" href="https://github.com/zeeelpatel/codecure/releases/latest" target="_blank" rel="noopener">Downloads</a>
+        <a class="btn btn-primary" href="https://github.com/zeeelpatel/codecure/issues/new" target="_blank" rel="noopener">Report a Bug</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>CodeCure Help &amp; Support</h1>
+      <p>Diagnoses. Heals. Verifies. Find setup steps, troubleshooting answers, and direct bug reporting for the CodeCure VS Code extension, Chrome extension, and Web Playground.</p>
+      <div class="status-pill" id="api-status">
+        <span class="dot" id="status-dot"></span>
+        <span id="status-text">Checking CodeCure API status...</span>
+      </div>
+    </section>
+
+    <h2>Quick Start</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>VS Code Extension</h3>
+        <p>Open any source file, click <code>✦ CodeCure</code> in the bottom-right status bar or press <code>Ctrl+Alt+H</code>. Verified safe fixes apply automatically with a split-tab report.</p>
+        <a class="btn" href="https://github.com/zeeelpatel/codecure/releases/latest" target="_blank" rel="noopener">Get Extension</a>
+      </div>
+      <div class="card">
+        <h3>Chrome Extension</h3>
+        <p>Open a supported online compiler (Programiz, OnlineGDB, OneCompiler, LeetCode, Replit), click <code>✦ Heal with CodeCure</code>, then click <strong>Apply to Editor</strong>.</p>
+        <a class="btn" href="https://github.com/zeeelpatel/codecure/releases/latest" target="_blank" rel="noopener">Get Chrome ZIP</a>
+      </div>
+      <div class="card">
+        <h3>Web Playground</h3>
+        <p>Test any Python, C, C++, Java, or JavaScript snippet directly in your browser with full root-cause diagnostics, unified diffs, and sandbox verification.</p>
+        <a class="btn" href="https://codecure-nine.vercel.app" target="_blank" rel="noopener">Open Playground</a>
+      </div>
+    </div>
+
+    <h2>Frequently Asked Questions</h2>
+
+    <details>
+      <summary>Why does the first request occasionally take 20–30 seconds?</summary>
+      <p>The public CodeCure API runs on Render's free tier, which sleeps after 15 minutes of inactivity. The first request wakes the server up; subsequent heals finish in a few seconds.</p>
+    </details>
+
+    <details>
+      <summary>What is the difference between SAFE and RISKY patches?</summary>
+      <p><strong>SAFE</strong> patches are small, verified fixes that pass sandbox execution (Exit 0) and apply automatically. <strong>RISKY</strong> patches involve larger edits or unverified changes—CodeCure opens a side-by-side diff so you can review and click <em>Approve &amp; Apply</em> or <em>Reject</em>.</p>
+    </details>
+
+    <details>
+      <summary>Which online compilers does the Chrome extension support?</summary>
+      <p>CodeCure injects its floating button on Programiz, OnlineGDB, OneCompiler, JDoodle, OnlineCompiler.io, Replit, LeetCode, HackerRank, CodeChef, GeeksforGeeks, PlayCode, CodePen, and JSFiddle, with direct editor patching for Ace, Monaco, and CodeMirror.</p>
+    </details>
+
+    <details>
+      <summary>Is my source code stored or shared?</summary>
+      <p>No. CodeCure only reads your active editor when you explicitly click Heal. Your snippet is sent over HTTPS to diagnose, patch, and verify it in an isolated sandbox and is not permanently stored or sold. See our full Privacy Policy below.</p>
+    </details>
+
+    <section class="contact-box">
+      <div>
+        <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 18px;">Still need help?</h3>
+        <p>Open an issue on GitHub with your language, editor/browser, and a sample snippet—we'll look into it quickly.</p>
+      </div>
+      <a class="btn btn-primary" href="https://github.com/zeeelpatel/codecure/issues/new" target="_blank" rel="noopener">Open Support Ticket</a>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 CodeCure Team</span>
+      <div style="display:flex; gap:16px;">
+        <a href="https://github.com/zeeelpatel/codecure/blob/main/PRIVACY.md" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://github.com/zeeelpatel/codecure" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://codecure-api-5uri.onrender.com/docs" target="_blank" rel="noopener">API Docs</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (async () => {
+      const dot = document.getElementById("status-dot");
+      const text = document.getElementById("status-text");
+      try {
+        const res = await fetch("https://codecure-api-5uri.onrender.com/docs", { mode: "no-cors" });
+        dot.classList.add("ok");
+        text.textContent = "CodeCure API: Online";
+      } catch {
+        text.textContent = "CodeCure API: Waking up or unreachable";
+      }
+    })();
+  </script>
+</body>
+</html>
