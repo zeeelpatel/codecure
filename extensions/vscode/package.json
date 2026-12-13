@@ -2,7 +2,7 @@
   "name": "codecure-vscode",
   "displayName": "CodeCure",
   "description": "Diagnoses. Heals. Verifies. Hybrid-autonomous AI code healer for VS Code.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "publisher": "codecure",
   "engines": {
     "vscode": "^1.85.0"
@@ -20,9 +20,26 @@
     "commands": [
       {
         "command": "codecure.healFile",
-        "title": "CodeCure: Diagnose & Heal Active File"
+        "title": "CodeCure: Diagnose & Heal Active File",
+        "icon": "$(sparkle)"
       }
     ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "codecure.healFile",
+          "when": "editorTextFocus",
+          "group": "1_modification@1"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "codecure.healFile",
+          "when": "editorTextFocus",
+          "group": "navigation"
+        }
+      ]
+    },
     "keybindings": [
       {
         "command": "codecure.healFile",

@@ -1,18 +1,55 @@
 {
   "manifest_version": 3,
   "name": "CodeCure — AI Code Healer",
-  "version": "1.0.0",
-  "description": "Diagnoses, heals, and verifies code directly on online compilers and web IDEs.",
-  "permissions": ["activeTab", "storage", "scripting"],
-  "host_permissions": [
-    "http://localhost:8000/*",
-    "https://*/*"
+  "version": "1.2.0",
+  "description": "Diagnoses. Heals. Verifies. Floating AI code healer for online compilers and web IDEs.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
   ],
+  "host_permissions": [
+    "https://codecure-api-5uri.onrender.com/*",
+    "https://*.programiz.com/*",
+    "https://*.onlinegdb.com/*",
+    "https://*.onecompiler.com/*",
+    "https://*.jdoodle.com/*",
+    "https://*.onlinecompiler.io/*",
+    "https://*.replit.com/*",
+    "https://*.leetcode.com/*",
+    "https://*.hackerrank.com/*",
+    "https://*.codechef.com/*",
+    "https://*.geeksforgeeks.org/*",
+    "https://*.playcode.io/*",
+    "https://*.codepen.io/*",
+    "https://*.jsfiddle.net/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "CodeCure"
+  },
   "background": {
     "service_worker": "background.js"
   },
-  "action": {
-    "default_popup": "popup.html",
-    "default_title": "CodeCure: Diagnose & Heal"
-  }
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.programiz.com/*",
+        "https://*.onlinegdb.com/*",
+        "https://*.onecompiler.com/*",
+        "https://*.jdoodle.com/*",
+        "https://*.onlinecompiler.io/*",
+        "https://*.replit.com/*",
+        "https://*.leetcode.com/*",
+        "https://*.hackerrank.com/*",
+        "https://*.codechef.com/*",
+        "https://*.geeksforgeeks.org/*",
+        "https://*.playcode.io/*",
+        "https://*.codepen.io/*",
+        "https://*.jsfiddle.net/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
 }
