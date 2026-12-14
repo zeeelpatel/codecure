@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Download CodeCure for VS Code</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0D1117;
+      --surface: #161B22;
+      --surface-2: #1C2128;
+      --border: #30363D;
+      --blue: #2F81F7;
+      --blue-soft: #58A6FF;
+      --green: #3FB950;
+      --text: #F0F6FC;
+      --muted: #8B949E;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+    }
+    .nav-wrap {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(13, 17, 23, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1080px; margin: 0 auto; padding: 14px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+    .brand-name { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; }
+    .brand-name span { color: var(--blue-soft); }
+    .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .nav-link {
+      padding: 7px 13px; border-radius: 8px; font-size: 13.5px; font-weight: 500;
+      color: var(--muted); text-decoration: none; border: 1px solid transparent; transition: 0.15s;
+    }
+    .nav-link:hover { color: var(--text); background: var(--surface); border-color: var(--border); }
+    .nav-link.active { color: var(--text); background: rgba(47, 129, 247, 0.14); border-color: rgba(47, 129, 247, 0.45); }
+    .container { max-width: 1080px; margin: 0 auto; padding: 40px 20px 72px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 16px; border-radius: 8px; font-size: 14px; font-weight: 600;
+      text-decoration: none; border: 1px solid var(--border); color: var(--text);
+      background: var(--surface); cursor: pointer; transition: 0.15s;
+    }
+    .btn:hover { border-color: var(--blue-soft); }
+    .btn-primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .btn-primary:hover { background: #1f6feb; }
+    .btn-green { background: rgba(63, 185, 80, 0.14); border-color: rgba(63, 185, 80, 0.45); color: var(--green); }
+    .btn-green:hover { background: rgba(63, 185, 80, 0.24); }
+    h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; }
+    code, pre { font-family: 'JetBrains Mono', monospace; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      font-family: 'JetBrains Mono', monospace;
+      background: rgba(47, 129, 247, 0.12); color: var(--blue-soft);
+      border: 1px solid rgba(47, 129, 247, 0.35);
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px;
+      display: flex; flex-direction: column; gap: 10px; transition: border-color 0.15s, transform 0.15s;
+    }
+    .card:hover { border-color: var(--blue-soft); transform: translateY(-2px); }
+    .card p { font-size: 14px; color: var(--muted); }
+    footer {
+      max-width: 1080px; margin: 0 auto; padding: 24px 20px 40px;
+      border-top: 1px solid var(--border); display: flex; flex-wrap: wrap;
+      justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted);
+    }
+    footer a { color: var(--blue-soft); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+  <style>
+    .hero-box {
+      background: linear-gradient(135deg, rgba(47, 129, 247, 0.14), rgba(63, 185, 80, 0.08));
+      border: 1px solid rgba(47, 129, 247, 0.35);
+      border-radius: 14px; padding: 30px; margin-bottom: 32px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .hero-box h1 { font-size: clamp(28px, 4vw, 38px); }
+    .hero-box p { color: var(--muted); max-width: 680px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 18px 0 36px; }
+    .step-num { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--green); font-weight: 600; }
+    code.inline { background: var(--bg); border: 1px solid var(--border); padding: 2px 6px; border-radius: 5px; font-size: 12.5px; color: var(--blue-soft); }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav class="nav">
+      <a class="brand" href="/home">
+        <svg width="30" height="30" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M32 6L52 14V30C52 44 43 53 32 58C21 53 12 44 12 30V14L32 6Z" stroke="#2F81F7" stroke-width="4.5" stroke-linejoin="round"/>
+          <path d="M22 25L15 32L22 39" stroke="#2F81F7" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M42 25L49 32L42 39" stroke="#2F81F7" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M32 23V41M23 32H41" stroke="#3FB950" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">Code<span>Cure</span></span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link" href="/home">Home &amp; Courses</a>
+        <a class="nav-link" href="/compiler">Compiler</a>
+        <a class="nav-link active" href="/download">VS Code Extension</a>
+        <a class="nav-link" href="/support">Support</a>
+      </div>
+    </nav>
+  </div>
+  <main class="container">
+    <section class="hero-box">
+      <span class="badge" style="width:fit-content;">v1.2.0 &bull; Free &amp; Open Source</span>
+      <h1>Download CodeCure for VS Code</h1>
+      <p>Diagnose syntax and runtime errors, auto-apply sandbox-verified SAFE patches, and inspect side-by-side diffs without leaving Visual Studio Code.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://marketplace.visualstudio.com/publishers/CodeCureTeamm" target="_blank" rel="noopener">Install from VS Code Marketplace &rarr;</a>
+        <a class="btn btn-green" href="https://github.com/zeeelpatel/codecure/releases/latest" target="_blank" rel="noopener">Download .VSIX (v1.2.0)</a>
+        <a class="btn" href="/compiler">Try Web Compiler First</a>
+      </div>
+    </section>
+
+    <h2>How to Install</h2>
+    <div class="steps">
+      <div class="card">
+        <span class="step-num">OPTION 1 &bull; MARKETPLACE (RECOMMENDED)</span>
+        <h3>1-Click Inside VS Code</h3>
+        <p>Open VS Code, press <code class="inline">Ctrl+Shift+X</code>, search for <strong>CodeCure</strong> (by <strong>CodeCure Teamm</strong>), and click <strong>Install</strong>.</p>
+      </div>
+      <div class="card">
+        <span class="step-num">OPTION 2 &bull; MANUAL .VSIX</span>
+        <h3>Install from Release File</h3>
+        <p>Download <code class="inline">codecure-vscode.vsix</code> from GitHub Releases, open Extensions (<code class="inline">Ctrl+Shift+X</code>), click <code class="inline">&hellip;</code> &rarr; <strong>Install from VSIX...</strong></p>
+      </div>
+      <div class="card">
+        <span class="step-num">STEP 3 &bull; START HEALING</span>
+        <h3>Run with One Shortcut</h3>
+        <p>Open any Python, JS, C, C++, or Java file and click <code class="inline">✦ CodeCure</code> in the bottom status bar or press <code class="inline">Ctrl+Alt+H</code>.</p>
+      </div>
+    </div>
+
+    <h2>Also Available for Browsers</h2>
+    <div class="card" style="margin-top:14px;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;">
+      <div style="max-width:620px;">
+        <h3>CodeCure Chrome / Edge Extension</h3>
+        <p style="margin-top:6px;">Adds a floating <strong>Heal with CodeCure</strong> button with direct editor patching on Programiz, OnlineGDB, OneCompiler, LeetCode, Replit, and more.</p>
+      </div>
+      <a class="btn" href="https://github.com/zeeelpatel/codecure/releases/latest" target="_blank" rel="noopener">Download Browser ZIP</a>
+    </div>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 CodeCure Team</span>
+    <div style="display:flex;gap:16px;">
+      <a href="/home">Home</a>
+      <a href="/compiler">Compiler</a>
+      <a href="/support">Support</a>
+      <a href="https://github.com/zeeelpatel/codecure/blob/main/PRIVACY.md" target="_blank" rel="noopener">Privacy Policy</a>
+    </div>
+  </footer>
+</body>
+</html>

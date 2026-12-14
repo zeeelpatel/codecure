@@ -11,6 +11,7 @@
     :root {
       --bg: #0D1117;
       --surface: #161B22;
+      --surface-2: #1C2128;
       --border: #30363D;
       --blue: #2F81F7;
       --blue-soft: #58A6FF;
@@ -25,145 +26,93 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       line-height: 1.6;
     }
-    .container { max-width: 920px; margin: 0 auto; padding: 32px 20px 64px; }
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding-bottom: 24px;
+    .nav-wrap {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(13, 17, 23, 0.92);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      margin-bottom: 36px;
     }
-    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
-    .brand-name { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; }
+    .nav {
+      max-width: 1080px; margin: 0 auto; padding: 14px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+    .brand-name { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; }
     .brand-name span { color: var(--blue-soft); }
-    .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .nav-link {
+      padding: 7px 13px; border-radius: 8px; font-size: 13.5px; font-weight: 500;
+      color: var(--muted); text-decoration: none; border: 1px solid transparent; transition: 0.15s;
+    }
+    .nav-link:hover { color: var(--text); background: var(--surface); border-color: var(--border); }
+    .nav-link.active { color: var(--text); background: rgba(47, 129, 247, 0.14); border-color: rgba(47, 129, 247, 0.45); }
+    .container { max-width: 1080px; margin: 0 auto; padding: 40px 20px 72px; }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      text-decoration: none;
-      border: 1px solid var(--border);
-      color: var(--text);
-      background: var(--surface);
-      transition: border-color 0.15s, background 0.15s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 16px; border-radius: 8px; font-size: 14px; font-weight: 600;
+      text-decoration: none; border: 1px solid var(--border); color: var(--text);
+      background: var(--surface); cursor: pointer; transition: 0.15s;
     }
     .btn:hover { border-color: var(--blue-soft); }
     .btn-primary { background: var(--blue); border-color: var(--blue); color: #fff; }
     .btn-primary:hover { background: #1f6feb; }
-
-    .hero { margin-bottom: 36px; }
-    .hero h1 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(28px, 4vw, 38px);
-      line-height: 1.2;
-      margin-bottom: 10px;
-    }
-    .hero p { color: var(--muted); max-width: 660px; font-size: 15px; }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 16px;
-      padding: 6px 12px;
-      border-radius: 999px;
+    .btn-green { background: rgba(63, 185, 80, 0.14); border-color: rgba(63, 185, 80, 0.45); color: var(--green); }
+    .btn-green:hover { background: rgba(63, 185, 80, 0.24); }
+    h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; }
+    code, pre { font-family: 'JetBrains Mono', monospace; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-    }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: #d29922; }
-    .dot.ok { background: var(--green); box-shadow: 0 0 8px rgba(63, 185, 80, 0.6); }
-
-    h2 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 20px;
-      margin: 32px 0 14px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 16px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 18px;
-    }
-    .card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 16px; margin-bottom: 6px; }
-    .card p { font-size: 13.5px; color: var(--muted); margin-bottom: 12px; }
-    code {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      background: #0D1117;
-      border: 1px solid var(--border);
-      padding: 2px 6px;
-      border-radius: 5px;
-      color: var(--blue-soft);
-    }
-
-    details {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 14px 16px;
-      margin-bottom: 10px;
-    }
-    summary {
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 14.5px;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    summary::after { content: "+"; color: var(--blue-soft); font-family: 'JetBrains Mono', monospace; font-size: 16px; }
-    details[open] summary::after { content: "−"; }
-    details p { margin-top: 10px; font-size: 13.5px; color: var(--muted); }
-
-    .contact-box {
-      margin-top: 32px;
-      background: linear-gradient(135deg, rgba(47, 129, 247, 0.12), rgba(63, 185, 80, 0.08));
+      background: rgba(47, 129, 247, 0.12); color: var(--blue-soft);
       border: 1px solid rgba(47, 129, 247, 0.35);
-      border-radius: 12px;
-      padding: 22px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
     }
-    .contact-box p { color: var(--muted); font-size: 14px; margin-top: 4px; }
-
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px;
+      display: flex; flex-direction: column; gap: 10px; transition: border-color 0.15s, transform 0.15s;
+    }
+    .card:hover { border-color: var(--blue-soft); transform: translateY(-2px); }
+    .card p { font-size: 14px; color: var(--muted); }
     footer {
-      margin-top: 48px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 12.5px;
-      color: var(--muted);
+      max-width: 1080px; margin: 0 auto; padding: 24px 20px 40px;
+      border-top: 1px solid var(--border); display: flex; flex-wrap: wrap;
+      justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted);
     }
     footer a { color: var(--blue-soft); text-decoration: none; }
     footer a:hover { text-decoration: underline; }
   </style>
+  <style>
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 8px; margin-top: 14px;
+      padding: 6px 12px; border-radius: 999px; font-family: 'JetBrains Mono', monospace;
+      font-size: 12px; background: var(--surface); border: 1px solid var(--border);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #d29922; }
+    .dot.ok { background: var(--green); box-shadow: 0 0 8px rgba(63, 185, 80, 0.6); }
+    details {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+      padding: 14px 16px; margin-bottom: 10px;
+    }
+    summary {
+      cursor: pointer; font-weight: 600; font-size: 14.5px; list-style: none;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    summary::after { content: "+"; color: var(--blue-soft); font-family: 'JetBrains Mono', monospace; font-size: 16px; }
+    details[open] summary::after { content: "−"; }
+    details p { margin-top: 10px; font-size: 13.5px; color: var(--muted); }
+    .contact-box {
+      margin-top: 32px; background: linear-gradient(135deg, rgba(47, 129, 247, 0.12), rgba(63, 185, 80, 0.08));
+      border: 1px solid rgba(47, 129, 247, 0.35); border-radius: 12px; padding: 22px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    }
+  </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <a class="brand" href="https://codecure-nine.vercel.app">
-        <svg width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <div class="nav-wrap">
+    <nav class="nav">
+      <a class="brand" href="/home">
+        <svg width="30" height="30" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M32 6L52 14V30C52 44 43 53 32 58C21 53 12 44 12 30V14L32 6Z" stroke="#2F81F7" stroke-width="4.5" stroke-linejoin="round"/>
           <path d="M22 25L15 32L22 39" stroke="#2F81F7" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M42 25L49 32L42 39" stroke="#2F81F7" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -172,86 +121,66 @@
         <span class="brand-name">Code<span>Cure</span></span>
       </a>
       <div class="nav-links">
-        <a class="btn" href="https://codecure-nine.vercel.app" target="_blank" rel="noopener">Web Playground</a>
-        <a class="btn" href="https://github.com/zeeelpatel/codecure/releases/latest" target="_blank" rel="noopener">Downloads</a>
-        <a class="btn btn-primary" href="https://github.com/zeeelpatel/codecure/issues/new" target="_blank" rel="noopener">Report a Bug</a>
+        <a class="nav-link" href="/home">Home &amp; Courses</a>
+        <a class="nav-link" href="/compiler">Compiler</a>
+        <a class="nav-link" href="/download">VS Code Extension</a>
+        <a class="nav-link active" href="/support">Support</a>
       </div>
-    </header>
-
-    <section class="hero">
-      <h1>CodeCure Help &amp; Support</h1>
-      <p>Diagnoses. Heals. Verifies. Find setup steps, troubleshooting answers, and direct bug reporting for the CodeCure VS Code extension, Chrome extension, and Web Playground.</p>
-      <div class="status-pill" id="api-status">
+    </nav>
+  </div>
+  <main class="container">
+    <section style="margin-bottom:32px;">
+      <h1 style="font-size:clamp(28px,4vw,38px);margin-bottom:8px;">CodeCure Help &amp; Support</h1>
+      <p style="color:var(--muted);max-width:660px;">Setup steps, troubleshooting answers, and direct bug reporting for the CodeCure Compiler, VS Code extension, and Chrome extension.</p>
+      <div class="status-pill">
         <span class="dot" id="status-dot"></span>
         <span id="status-text">Checking CodeCure API status...</span>
       </div>
     </section>
 
-    <h2>Quick Start</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>VS Code Extension</h3>
-        <p>Open any source file, click <code>✦ CodeCure</code> in the bottom-right status bar or press <code>Ctrl+Alt+H</code>. Verified safe fixes apply automatically with a split-tab report.</p>
-        <a class="btn" href="https://github.com/zeeelpatel/codecure/releases/latest" target="_blank" rel="noopener">Get Extension</a>
-      </div>
-      <div class="card">
-        <h3>Chrome Extension</h3>
-        <p>Open a supported online compiler (Programiz, OnlineGDB, OneCompiler, LeetCode, Replit), click <code>✦ Heal with CodeCure</code>, then click <strong>Apply to Editor</strong>.</p>
-        <a class="btn" href="https://github.com/zeeelpatel/codecure/releases/latest" target="_blank" rel="noopener">Get Chrome ZIP</a>
-      </div>
-      <div class="card">
-        <h3>Web Playground</h3>
-        <p>Test any Python, C, C++, Java, or JavaScript snippet directly in your browser with full root-cause diagnostics, unified diffs, and sandbox verification.</p>
-        <a class="btn" href="https://codecure-nine.vercel.app" target="_blank" rel="noopener">Open Playground</a>
-      </div>
-    </div>
-
-    <h2>Frequently Asked Questions</h2>
-
+    <h2 style="margin-bottom:14px;">Frequently Asked Questions</h2>
     <details>
-      <summary>Why does the first request occasionally take 20–30 seconds?</summary>
+      <summary>Why does the first compile or heal occasionally take 20–30 seconds?</summary>
       <p>The public CodeCure API runs on Render's free tier, which sleeps after 15 minutes of inactivity. The first request wakes the server up; subsequent heals finish in a few seconds.</p>
     </details>
-
     <details>
       <summary>What is the difference between SAFE and RISKY patches?</summary>
-      <p><strong>SAFE</strong> patches are small, verified fixes that pass sandbox execution (Exit 0) and apply automatically. <strong>RISKY</strong> patches involve larger edits or unverified changes—CodeCure opens a side-by-side diff so you can review and click <em>Approve &amp; Apply</em> or <em>Reject</em>.</p>
+      <p><strong>SAFE</strong> patches are small, verified fixes that pass sandbox execution (Exit 0) and apply automatically. <strong>RISKY</strong> patches open a side-by-side diff so you can review and approve or reject them.</p>
     </details>
-
     <details>
-      <summary>Which online compilers does the Chrome extension support?</summary>
-      <p>CodeCure injects its floating button on Programiz, OnlineGDB, OneCompiler, JDoodle, OnlineCompiler.io, Replit, LeetCode, HackerRank, CodeChef, GeeksforGeeks, PlayCode, CodePen, and JSFiddle, with direct editor patching for Ace, Monaco, and CodeMirror.</p>
+      <summary>How do I install the VS Code extension?</summary>
+      <p>Visit the <a href="/download" style="color:var(--blue-soft);">VS Code Extension Download</a> page for 1-click Marketplace install instructions or the direct <code>.vsix</code> package.</p>
     </details>
-
     <details>
       <summary>Is my source code stored or shared?</summary>
-      <p>No. CodeCure only reads your active editor when you explicitly click Heal. Your snippet is sent over HTTPS to diagnose, patch, and verify it in an isolated sandbox and is not permanently stored or sold. See our full Privacy Policy below.</p>
+      <p>No. CodeCure only reads code when you explicitly click Run or Heal. Snippets are sent over HTTPS solely for diagnosis and sandbox verification and are never sold or permanently stored.</p>
     </details>
 
     <section class="contact-box">
       <div>
-        <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 18px;">Still need help?</h3>
-        <p>Open an issue on GitHub with your language, editor/browser, and a sample snippet—we'll look into it quickly.</p>
+        <h3>Still need help?</h3>
+        <p style="color:var(--muted);font-size:14px;margin-top:4px;">Open an issue on GitHub with your language, editor/browser, and sample snippet.</p>
       </div>
       <a class="btn btn-primary" href="https://github.com/zeeelpatel/codecure/issues/new" target="_blank" rel="noopener">Open Support Ticket</a>
     </section>
+  </main>
 
-    <footer>
-      <span>&copy; 2026 CodeCure Team</span>
-      <div style="display:flex; gap:16px;">
-        <a href="https://github.com/zeeelpatel/codecure/blob/main/PRIVACY.md" target="_blank" rel="noopener">Privacy Policy</a>
-        <a href="https://github.com/zeeelpatel/codecure" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://codecure-api-5uri.onrender.com/docs" target="_blank" rel="noopener">API Docs</a>
-      </div>
-    </footer>
-  </div>
+  <footer>
+    <span>&copy; 2026 CodeCure Team</span>
+    <div style="display:flex;gap:16px;">
+      <a href="/home">Home</a>
+      <a href="/compiler">Compiler</a>
+      <a href="/download">VS Code Extension</a>
+      <a href="https://github.com/zeeelpatel/codecure/blob/main/PRIVACY.md" target="_blank" rel="noopener">Privacy Policy</a>
+    </div>
+  </footer>
 
   <script>
     (async () => {
       const dot = document.getElementById("status-dot");
       const text = document.getElementById("status-text");
       try {
-        const res = await fetch("https://codecure-api-5uri.onrender.com/docs", { mode: "no-cors" });
+        await fetch("https://codecure-api-5uri.onrender.com/docs", { mode: "no-cors" });
         dot.classList.add("ok");
         text.textContent = "CodeCure API: Online";
       } catch {

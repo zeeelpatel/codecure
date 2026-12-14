@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeCure — Learn, Compile &amp; Auto-Heal Code</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0D1117;
+      --surface: #161B22;
+      --surface-2: #1C2128;
+      --border: #30363D;
+      --blue: #2F81F7;
+      --blue-soft: #58A6FF;
+      --green: #3FB950;
+      --text: #F0F6FC;
+      --muted: #8B949E;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+    }
+    .nav-wrap {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(13, 17, 23, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1080px; margin: 0 auto; padding: 14px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+    .brand-name { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; }
+    .brand-name span { color: var(--blue-soft); }
+    .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .nav-link {
+      padding: 7px 13px; border-radius: 8px; font-size: 13.5px; font-weight: 500;
+      color: var(--muted); text-decoration: none; border: 1px solid transparent; transition: 0.15s;
+    }
+    .nav-link:hover { color: var(--text); background: var(--surface); border-color: var(--border); }
+    .nav-link.active { color: var(--text); background: rgba(47, 129, 247, 0.14); border-color: rgba(47, 129, 247, 0.45); }
+    .container { max-width: 1080px; margin: 0 auto; padding: 40px 20px 72px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 16px; border-radius: 8px; font-size: 14px; font-weight: 600;
+      text-decoration: none; border: 1px solid var(--border); color: var(--text);
+      background: var(--surface); cursor: pointer; transition: 0.15s;
+    }
+    .btn:hover { border-color: var(--blue-soft); }
+    .btn-primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .btn-primary:hover { background: #1f6feb; }
+    .btn-green { background: rgba(63, 185, 80, 0.14); border-color: rgba(63, 185, 80, 0.45); color: var(--green); }
+    .btn-green:hover { background: rgba(63, 185, 80, 0.24); }
+    h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; }
+    code, pre { font-family: 'JetBrains Mono', monospace; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      font-family: 'JetBrains Mono', monospace;
+      background: rgba(47, 129, 247, 0.12); color: var(--blue-soft);
+      border: 1px solid rgba(47, 129, 247, 0.35);
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px;
+      display: flex; flex-direction: column; gap: 10px; transition: border-color 0.15s, transform 0.15s;
+    }
+    .card:hover { border-color: var(--blue-soft); transform: translateY(-2px); }
+    .card p { font-size: 14px; color: var(--muted); }
+    footer {
+      max-width: 1080px; margin: 0 auto; padding: 24px 20px 40px;
+      border-top: 1px solid var(--border); display: flex; flex-wrap: wrap;
+      justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted);
+    }
+    footer a { color: var(--blue-soft); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+  <style>
+    .hero { padding: 28px 0 42px; display: flex; flex-direction: column; gap: 16px; max-width: 760px; }
+    .hero h1 { font-size: clamp(32px, 5vw, 46px); line-height: 1.15; }
+    .hero h1 span { color: var(--blue-soft); }
+    .hero p { font-size: 16px; color: var(--muted); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+    .section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px; margin: 36px 0 18px; }
+    .section-head h2 { font-size: 24px; }
+    .section-head span { font-size: 13.5px; color: var(--muted); }
+    .course-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 8px; }
+    .pill { font-size: 11.5px; font-family: 'JetBrains Mono', monospace; padding: 3px 8px; border-radius: 6px; background: var(--bg); border: 1px solid var(--border); color: var(--muted); }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(1, 4, 9, 0.78); display: none;
+      align-items: center; justify-content: center; padding: 20px; z-index: 200;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      max-width: 680px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 24px;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .close-btn { background: none; border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: 4px 10px; cursor: pointer; font-size: 16px; }
+    .lesson-list { list-style: none; display: grid; gap: 8px; margin: 14px 0 18px; }
+    .lesson-list li { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 13.5px; }
+    .lesson-list strong { color: var(--blue-soft); font-family: 'JetBrains Mono', monospace; margin-right: 6px; }
+    pre.code-box {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+      padding: 14px; font-size: 12.5px; overflow-x: auto; color: #E6EDF3; margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav class="nav">
+      <a class="brand" href="/home">
+        <svg width="30" height="30" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M32 6L52 14V30C52 44 43 53 32 58C21 53 12 44 12 30V14L32 6Z" stroke="#2F81F7" stroke-width="4.5" stroke-linejoin="round"/>
+          <path d="M22 25L15 32L22 39" stroke="#2F81F7" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M42 25L49 32L42 39" stroke="#2F81F7" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M32 23V41M23 32H41" stroke="#3FB950" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">Code<span>Cure</span></span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link active" href="/home">Home &amp; Courses</a>
+        <a class="nav-link" href="/compiler">Compiler</a>
+        <a class="nav-link" href="/download">VS Code Extension</a>
+        <a class="nav-link" href="/support">Support</a>
+      </div>
+    </nav>
+  </div>
+  <main class="container">
+    <section class="hero">
+      <span class="badge">Diagnoses. Heals. Verifies.</span>
+      <h1>Write code faster with <span>self-healing</span> AI diagnostics.</h1>
+      <p>Learn core programming languages, test snippets in our sandboxed online compiler, and install the CodeCure VS Code extension to catch and fix bugs before they ship.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/compiler">Open AI Compiler &rarr;</a>
+        <a class="btn btn-green" href="/download">Download VS Code Extension</a>
+        <a class="btn" href="/support">Help &amp; Support</a>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h2>Programming Language Courses</h2>
+      <span>Pick a language to view lessons and practice in the CodeCure Compiler</span>
+    </div>
+    <div class="grid" id="courses-grid"></div>
+
+    <div class="section-head" style="margin-top:48px;">
+      <h2>Explore CodeCure</h2>
+      <span>Everything you need in one workflow</span>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>AI Compiler &amp; Sandbox</h3>
+        <p>Run Python, JavaScript, C, C++, and Java code online. Automatically diagnose errors, inspect unified diffs, and verify fixes in an isolated sandbox.</p>
+        <div style="margin-top:auto;padding-top:8px;"><a class="btn btn-primary" href="/compiler">Launch Compiler</a></div>
+      </div>
+      <div class="card">
+        <h3>VS Code Extension</h3>
+        <p>Heal active files right inside VS Code with <code>Ctrl+Alt+H</code>, automatic SAFE patch application, and split-tab error reports.</p>
+        <div style="margin-top:auto;padding-top:8px;"><a class="btn btn-green" href="/download">Get Extension</a></div>
+      </div>
+      <div class="card">
+        <h3>Support &amp; Docs</h3>
+        <p>Check live backend API status, browse setup guides and FAQs, or open a support ticket directly on GitHub.</p>
+        <div style="margin-top:auto;padding-top:8px;"><a class="btn" href="/support">Visit Support</a></div>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="course-modal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="modal-title">Course</h2>
+        <button class="close-btn" id="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <p id="modal-desc" style="color:var(--muted);font-size:14px;"></p>
+      <ul class="lesson-list" id="modal-lessons"></ul>
+      <div style="font-size:12.5px;color:var(--muted);margin-bottom:6px;">Starter practice snippet (try fixing or running it in the Compiler):</div>
+      <pre class="code-box" id="modal-code"></pre>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-primary" id="copy-and-open">Copy Code &amp; Open Compiler &rarr;</button>
+        <a class="btn" href="/compiler">Go to Compiler</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span>&copy; 2026 CodeCure Team</span>
+    <div style="display:flex;gap:16px;">
+      <a href="/compiler">Compiler</a>
+      <a href="/download">VS Code Extension</a>
+      <a href="/support">Support</a>
+      <a href="https://github.com/zeeelpatel/codecure" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </footer>
+
+  <script>
+    const courses = [
+      {
+        id: "python",
+        name: "Python Fundamentals",
+        level: "Beginner -> Intermediate",
+        lessonsCount: "4 Modules",
+        summary: "Master variables, loops, functions, data structures, and debugging common SyntaxError and TypeError issues.",
+        lessons: [
+          ["01", "Variables, Types & List Comprehensions"],
+          ["02", "Functions, Default Args & Scope"],
+          ["03", "Dictionaries, Sets & Error Handling (try/except)"],
+          ["04", "Debugging Real Snippets with CodeCure"]
+        ],
+        code: def calculate_average(numbers):\n    total = 0\n    for n in numbers:\n        total += n\n    return total / len(numbers)\n\nprint("Average:", calculate_average([10, 20, 30]))
+      },
+      {
+        id: "javascript",
+        name: "JavaScript Essentials",
+        level: "Beginner -> Intermediate",
+        lessonsCount: "4 Modules",
+        summary: "Build solid foundations in ES6 syntax, array methods, async/await, and diagnosing runtime reference errors.",
+        lessons: [
+          ["01", "let, const, Arrow Functions & Template Strings"],
+          ["02", "Arrays: map, filter, reduce in Practice"],
+          ["03", "Objects, Destructuring & JSON Handling"],
+          ["04", "Promises, async/await & Fixing TypeErrors"]
+        ],
+        code: const scores = [82, 91, 78, 95];\nconst avg = scores.reduce((a, b) => a + b, 0) / scores.length;\nconsole.log("Average score:", avg);
+      },
+      {
+        id: "cpp",
+        name: "C++ Problem Solving",
+        level: "Intermediate",
+        lessonsCount: "4 Modules",
+        summary: "Learn STL vectors, pointers, memory safety, and how to fix linker and compiler errors quickly.",
+        lessons: [
+          ["01", "I/O Streams, Functions & References"],
+          ["02", "STL Containers: vector, map & set"],
+          ["03", "Pointers, Memory & Avoiding Segfaults"],
+          ["04", "Fast Debugging for Competitive Programming"]
+        ],
+        code: #include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    vector<int> nums = {10, 20, 30};\n    int sum = 0;\n    for (int n : nums) sum += n;\n    cout << "Sum: " << sum << endl;\n    return 0;\n}
+      },
+      {
+        id: "java",
+        name: "Java Core & OOP",
+        level: "Beginner -> Intermediate",
+        lessonsCount: "4 Modules",
+        summary: "Understand classes, inheritance, collections, and resolving NullPointerException and compilation errors.",
+        lessons: [
+          ["01", "Classes, Methods & Static Entry Points"],
+          ["02", "Arrays, ArrayList & Loops"],
+          ["03", "Interfaces, Inheritance & Encapsulation"],
+          ["04", "Exceptions & Clean Stack Trace Reading"]
+        ],
+        code: public class Main {\n    public static void main(String[] args) {\n        int[] nums = {5, 10, 15};\n        int sum = 0;\n        for (int n : nums) sum += n;\n        System.out.println("Total: " + sum);\n    }\n}
+      },
+      {
+        id: "c",
+        name: "C Programming Basics",
+        level: "Beginner",
+        lessonsCount: "4 Modules",
+        summary: "Get comfortable with structs, pointers, printf formatting, and fixing classic C syntax and memory bugs.",
+        lessons: [
+          ["01", "Data Types, printf/scanf & Control Flow"],
+          ["02", "Functions, Arrays & Strings"],
+          ["03", "Pointers & Dynamic Memory (malloc/free)"],
+          ["04", "Reading GCC Compiler Errors"]
+        ],
+        code: #include <stdio.h>\n\nint main() {\n    int nums[] = {4, 8, 12};\n    int sum = 0;\n    for (int i = 0; i < 3; i++) sum += nums[i];\n    printf("Sum: %d\\n", sum);\n    return 0;\n}
+      }
+    ];
+
+    const grid = document.getElementById("courses-grid");
+    const modal = document.getElementById("course-modal");
+    let activeCourse = null;
+
+    courses.forEach(c => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = 
+        <h3></h3>
+        <p></p>
+        <div class="course-meta">
+          <span class="pill"></span>
+          <span class="pill"></span>
+        </div>
+        <button class="btn" style="margin-top:8px;">Start Course &rarr;</button>
+      ;
+      card.querySelector("button").addEventListener("click", () => openCourse(c));
+      grid.appendChild(card);
+    });
+
+    function openCourse(c) {
+      activeCourse = c;
+      document.getElementById("modal-title").textContent = c.name;
+      document.getElementById("modal-desc").textContent = c.summary;
+      document.getElementById("modal-lessons").innerHTML = c.lessons
+        .map(([num, title]) => <li><strong></strong> </li>).join("");
+      document.getElementById("modal-code").textContent = c.code;
+      modal.classList.add("open");
+    }
+
+    document.getElementById("modal-close").onclick = () => modal.classList.remove("open");
+    modal.onclick = (e) => { if (e.target === modal) modal.classList.remove("open"); };
+    document.getElementById("copy-and-open").onclick = async () => {
+      if (activeCourse && navigator.clipboard) {
+        try { await navigator.clipboard.writeText(activeCourse.code); } catch {}
+      }
+      window.location.href = "/compiler";
+    };
+  </script>
+</body>
+</html>
