@@ -3,7 +3,7 @@
     "displayName":  "CodeCure",
     "description":  "Diagnoses. Heals. Verifies. Hybrid-autonomous AI code healer for VS Code.",
     "version":  "1.2.0",
-    "publisher":  "codecure",
+    "publisher":  "CodeCureTeamm",
     "engines":  {
                     "vscode":  "^1.85.0"
                 },
